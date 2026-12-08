@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="r6FARC9DcI7BziB3JmnM9UIMpxBM6L5gOO7pZAabuqA">
-<meta name="google-site-verification" content="HaFBg40-KNILOgG-EWq3tdAU1bDZpDW4ZuuTDic8flY">
+<meta name="google-site-verification" content="suc3Zxzld-DwdgdBzNmUzBXuWG2fBb1ygWfbtizOGBs"/>
 <link rel="icon" type="image/png" href="logo.png">
 <title>Download JARVIS AI Assistant - Official Setup</title>
 <meta name="description" content="Download JARVIS, the ultimate customizable desktop AI assistant for Windows. Fast, smart, and fully feature-packed. Get the latest setup here.">
 <meta name="keywords" content="download jarvis, jarvis ai setup, desktop assistant download, windows ai app, türkçe yapay zeka asistanı">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#03060b;--line:#12384d;--cyan:#3be6ff;--gold:#ffb340;--red:#d4202f;--green:#3bff9c;--text:#cfe9f2;--dim:#6f93a3}
 *{box-sizing:border-box;margin:0}
@@ -367,14 +367,24 @@ footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px;bor
   </aside>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
 const SUPABASE_URL = "https://qqwchehakxkhagogtlqb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_CK3J1b7oCEd2hr7Me24S6g_Tgs5ieYz";
 let supabaseClient = null;
-try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.log(e); }
+function ensureClient() {
+  if (!supabaseClient) {
+    try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.log(e); }
+  }
+  return supabaseClient;
+}
+async function waitForLib(ms) {
+  const t0 = Date.now();
+  while (!window.supabase && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 50));
+  ensureClient();
+}
 
 const $=id=>document.getElementById(id);
 
@@ -445,8 +455,7 @@ function startReactor(canvasId, baseSize, speed = 0.012) {
   const x = cv.getContext("2d");
   
   function resizeCanvas() {
-    const rect = cv.getBoundingClientRect();
-    const displaySize = rect.width > 0 ? rect.width : baseSize;
+    const displaySize = cv.offsetWidth > 0 ? cv.offsetWidth : baseSize;
     const dpr = window.devicePixelRatio || 1;
     cv.width = displaySize * dpr;
     cv.height = displaySize * dpr;
@@ -457,7 +466,7 @@ function startReactor(canvasId, baseSize, speed = 0.012) {
 
   let a = 0;
   function frame() {
-    const displaySize = cv.getBoundingClientRect().width || baseSize;
+    const displaySize = cv.offsetWidth || baseSize;
     if(displaySize <= 0) return;
     const c = displaySize / 2;
     const scale = displaySize / 840;
@@ -678,32 +687,37 @@ $("proceedDlBtn").onclick = async () => {
   setTimeout(() => { $("downloadOverlay").classList.remove("show"); }, 4000);
 };
 
+function applyRows(data){
+  if(!data || !data.length) return;
+  data.forEach(row => {
+    if(row.key.startsWith("tr_")) {
+      const k = row.key.replace("tr_", "");
+      if(C.tr[k] !== undefined && row.value !== null) C.tr[k] = row.value;
+    } else if(row.key.startsWith("en_")) {
+      const k = row.key.replace("en_", "");
+      if(C.en[k] !== undefined && row.value !== null) C.en[k] = row.value;
+    } else if(row.key === "saved_exe_url") {
+      savedExeUrl = row.value;
+    } else if(row.key === "totp_secret") {
+      /* anahtar artık sunucuda tutulur, tarayıcıya hiç gelmez */
+    } else if(row.key === "download_count") {
+      downloadCount = parseInt(row.value) || 0;
+    } else if(row.key !== "cyan" && row.key !== "gold") {
+      C.tr[row.key] = row.value; C.en[row.key] = row.value;
+    }
+  });
+}
+
 async function initSite(){
   if(mobileSessionId) return;
-  try{
-    if(supabaseClient) {
-      const { data } = await supabaseClient.from('jarvis_settings').select('*');
-      if(data && data.length > 0){
-        data.forEach(row => {
-          if(row.key.startsWith("tr_")) {
-            const k = row.key.replace("tr_", "");
-            if(C.tr[k] !== undefined && row.value !== null) C.tr[k] = row.value;
-          } else if(row.key.startsWith("en_")) {
-            const k = row.key.replace("en_", "");
-            if(C.en[k] !== undefined && row.value !== null) C.en[k] = row.value;
-          } else if(row.key === "saved_exe_url") {
-            savedExeUrl = row.value;
-          } else if(row.key === "totp_secret") {
-            /* anahtar artık sunucuda tutulur, tarayıcıya hiç gelmez */
-          } else if(row.key === "download_count") {
-            downloadCount = parseInt(row.value) || 0;
-          } else if(row.key !== "cyan" && row.key !== "gold") {
-            C.tr[row.key] = row.value; C.en[row.key] = row.value;
-          }
-        });
-      }
-    }
-  }catch(e){console.log(e);}
+
+  // Supabase yavaş ya da engelli olsa bile sayfa en geç ~3,5 sn'de açılır
+  let fetchP = Promise.resolve(null);
+  if (supabaseClient) {
+    fetchP = Promise.resolve(supabaseClient.from('jarvis_settings').select('*')).catch(e => { console.log(e); return null; });
+  }
+  const first = await Promise.race([fetchP, new Promise(r => setTimeout(() => r("timeout"), 3500))]);
+  if (first && first !== "timeout" && first.data) applyRows(first.data);
 
   $("btnTr").classList.toggle("active", currentLang === 'tr');
   $("btnEn").classList.toggle("active", currentLang === 'en');
@@ -713,9 +727,16 @@ async function initSite(){
   initScrollObserver();
   startReactor("rx", 840, 0.012);
   startReactor("rxDownload", 560, 0.015);
+
+  // Veri geç geldiyse sonradan uygula
+  if (first === "timeout") {
+    fetchP.then(res => {
+      if (res && res.data) { applyRows(res.data); render(); updateFileStatusUI(); }
+    });
+  }
 }
 
-initSite();
+waitForLib(2500).then(initSite);
 
 function updateFileStatusUI() {
   if(savedExeUrl) {
@@ -953,6 +974,7 @@ $("setupFile").onchange = async (e) => {
     e.target.value = ""; return;
   }
   $("fileStatus").textContent = "Buluta yükleniyor...";
+  ensureClient();
   if (supabaseClient) {
     try {
       const up = await api('upload_url', { token: adminToken });
