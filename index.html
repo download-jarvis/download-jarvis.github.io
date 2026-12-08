@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="r6FARC9DcI7BziB3JmnM9UIMpxBM6L5gOO7pZAabuqA">
+<meta name="google-site-verification" content="HaFBg40-KNILOgG-EWq3tdAU1bDZpDW4ZuuTDic8flY">
+<link rel="icon" type="image/png" href="logo.png">
+<title>Download JARVIS AI Assistant - Official Setup</title>
+<meta name="description" content="Download JARVIS, the ultimate customizable desktop AI assistant for Windows. Fast, smart, and fully feature-packed. Get the latest setup here.">
+<meta name="keywords" content="download jarvis, jarvis ai setup, desktop assistant download, windows ai app, türkçe yapay zeka asistanı">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03060b;--line:#12384d;--cyan:#3be6ff;--gold:#ffb340;--red:#d4202f;--green:#3bff9c;--text:#cfe9f2;--dim:#6f93a3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+body{
+  background:var(--bg);color:var(--text);font:500 18px/1.55 Rajdhani,system-ui,sans-serif;overflow-x:hidden;
+  transition:opacity .4s cubic-bezier(0.16, 1, 0.3, 1), visibility .4s cubic-bezier(0.16, 1, 0.3, 1);visibility:hidden;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+}
+body.loaded{visibility:visible}
+body.fade{opacity:0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(59,230,255,.035) 0 1px,transparent 1px 4px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 18%,rgba(26,159,192,.22),transparent 60%)}
+h1,h2,h3,.btn{font-family:Orbitron,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* Dil Seçici (Sağ Üst) */
+.lang-select{position:fixed;top:20px;right:24px;z-index:90;display:flex;gap:10px;background:rgba(5,13,22,.8);padding:6px 10px;border:1px solid var(--line);backdrop-filter:blur(6px)}
+.lang-btn{background:none;border:1px solid var(--line);cursor:pointer;padding:4px 8px;display:flex;align-items:center;gap:6px;color:var(--dim);font:600 14px Rajdhani,sans-serif;transition:all .2s}
+.lang-btn.active,.lang-btn:hover{color:var(--cyan);border-color:var(--cyan);background:rgba(59,230,255,.1)}
+.lang-btn img{width:20px;height:14px;object-fit:cover;border-radius:2px}
+
+/* OTOMATİK HİZALANAN VE EKRANA GÖRE ESNEYEN GÖRKEMLİ HERO MİMARİSİ */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;z-index:1}
+.hero-inner{width:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.reactor{width:min(440px, 45vw);height:auto;aspect-ratio:1;margin:0 auto 16px;display:block}
+h1{font-size:clamp(42px, 8.5vw, 112px);font-weight:800;letter-spacing:.22em;margin-right:-.22em;color:#e8fbff;text-shadow:0 0 18px var(--cyan),0 0 60px rgba(59,230,255,.45)}
+.tag{font-size:clamp(17px, 2.5vw, 24px);color:var(--cyan);margin:6px auto 18px;max-width:680px}
+.term{font:500 16px/1.4 ui-monospace,Consolas,monospace;color:var(--gold);min-height:24px}
+.term::after{content:"▌";animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.down{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin-top:36px;color:var(--dim);text-decoration:none;font-size:16px}
+.down:hover,.down:focus-visible{color:var(--cyan);outline:none}
+.down i{width:12px;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
+
+.btn{display:inline-flex;gap:12px;align-items:center;justify-content:center;padding:16px 34px;font-size:15px;font-weight:800;letter-spacing:.12em;color:#021018;background:var(--cyan);text-decoration:none;border:0;cursor:pointer;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:box-shadow .2s,background .2s}
+.btn:hover,.btn:focus-visible{background:#fff;box-shadow:0 0 36px var(--cyan);outline:none}
+.btn.ghost{background:transparent;color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.btn.danger{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.btn.danger:hover{background:var(--red);color:#fff;box-shadow:0 0 24px var(--red)}
+.btn:disabled{opacity:0.4;cursor:not-allowed;box-shadow:none!important;background:var(--dim)!important;color:#000!important}
+.meta{color:var(--dim);font-size:15px}
+.meta b{color:var(--gold);font-weight:600}
+
+section{padding:84px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(40px);transition:opacity 0.8s ease, transform 0.8s ease}
+section.reveal{opacity:1;transform:translateY(0)}
+
+h2{font-size:clamp(22px,3.4vw,32px);letter-spacing:.14em;color:#e8fbff;margin-bottom:22px}
+.about{max-width:820px;font-size:20px;white-space:pre-line}
+
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));border:1px solid var(--line);margin-top:8px}
+.feat div{padding:26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(160deg,rgba(7,17,28,.9),rgba(3,6,11,.4));margin:0 -1px -1px 0;word-break:break-word}
+.feat h3{font-size:15px;letter-spacing:.1em;color:var(--cyan);margin-bottom:8px}
+.feat p{color:var(--dim);font-size:17px;line-height:1.5}
+.feat div:nth-child(3n+2) h3{color:var(--gold)}
+
+.notes{white-space:pre-line;color:var(--dim);border-left:2px solid var(--red);padding:2px 0 2px 18px;max-width:720px}
+.dl{text-align:center}
+.dl p.d{color:var(--dim);margin-bottom:26px}
+footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+
+/* Güvenlik Modal */
+#modalOverlay{position:fixed;inset:0;background:rgba(3,6,11,0.85);z-index:999;display:none;place-items:center;padding:20px;backdrop-filter:blur(8px)}
+#modalContent{background:#050d16;border:1px solid var(--cyan);max-width:600px;width:100%;padding:32px;box-shadow:0 0 50px rgba(59,230,255,0.2);position:relative;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 14px)}
+#modalContent h3{font-size:22px;color:var(--cyan);letter-spacing:0.1em;margin-bottom:16px}
+#modalContent p{color:var(--text);font-size:18px;line-height:1.6;margin-bottom:24px;white-space:pre-line}
+#modalContent a.api-link{display:inline-block;color:var(--gold);text-decoration:underline;margin-bottom:24px;font-weight:600;word-break:break-all}
+#modalContent a.api-link:hover{color:#fff}
+.modal-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Sinematik İndirme Ekranı */
+#downloadOverlay{position:fixed;inset:0;background:#03060b;z-index:9999;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s cubic-bezier(0.16, 1, 0.3, 1)}
+#downloadOverlay.show{opacity:1;visibility:visible}
+.download-screen-content{text-align:center;padding:24px}
+.download-screen-reactor{width:min(340px,70vw);aspect-ratio:1;margin:0 auto 28px;display:block;transform:scale(0.9);transition:transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)}
+#downloadOverlay.show .download-screen-reactor{transform:scale(1)}
+#downloadScreenMsg{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:clamp(20px,3.5vw,32px);letter-spacing:0.15em;text-shadow:0 0 20px rgba(59,230,255,0.6);opacity:0;transform:translateY(25px) scale(0.95);transition:all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.15s}
+#downloadOverlay.show #downloadScreenMsg{opacity:1;transform:translateY(0) scale(1)}
+
+/* YÖNETİCİ PANELİ (KAYDIRMA ÇUBUĞU YOK) */
+#adm{
+  position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:#050d16;border-left:1px solid var(--cyan);z-index:100;
+  transform:translateX(105%) scale(0.98);visibility:hidden;opacity:0;
+  transition:transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease, visibility 0.7s ease;
+  display:flex;flex-direction:column;padding:20px 24px;box-shadow:-30px 0 80px rgba(0,0,0,.8);
+  overflow:hidden;
+}
+#adm.open{
+  transform:translateX(0) scale(1);visibility:visible;opacity:1;
+}
+#adm > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+#adm.open > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.adm-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;flex-shrink:0}
+#adm h2{font-size:18px;margin:0}
+
+#panel{flex:1;overflow-y:auto;padding-right:2px;display:none;scrollbar-width:none;-ms-overflow-style:none}
+#panel::-webkit-scrollbar{display:none}
+
+.qr-hud-box{background:#020609;border:1px solid var(--cyan);padding:20px;text-align:center;margin:12px 0;position:relative;box-shadow:inset 0 0 30px rgba(59,230,255,0.08);transition:all 0.5s ease}
+.qr-hud-box::before,.qr-hud-box::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--gold);transition:all 0.5s ease}
+.qr-hud-box::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.qr-hud-box::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.qr-hud-box.success{border-color:var(--green);box-shadow:inset 0 0 40px rgba(59,255,156,0.25), 0 0 30px rgba(59,255,156,0.3)}
+.qr-hud-box.success::before,.qr-hud-box.success::after{border-color:var(--green)}
+
+.qr-canvas-wrap{background:#fff;padding:12px;display:inline-block;border-radius:4px;box-shadow:0 0 25px rgba(59,230,255,0.4);margin:12px 0;transition:all 0.5s ease}
+.qr-timer{font-family:Orbitron,sans-serif;color:var(--gold);font-size:14px;letter-spacing:.15em;margin-top:6px}
+.qr-status{font-size:15px;color:var(--cyan);margin-top:8px;animation:pulseText 2s infinite}
+@keyframes pulseText{0%,100%{opacity:1}50%{opacity:0.45}}
+
+.success-check-wrap{display:none;padding:16px 0;text-align:center}
+.success-check-wrap.show{display:block;animation:zoomInCheck 0.6s cubic-bezier(0.16, 1, 0.3, 1)}
+@keyframes zoomInCheck{0%{transform:scale(0.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.checkmark-circle {
+  width: 80px; height: 80px; border-radius: 50%; stroke-width: 3; stroke: var(--green); stroke-miterlimit: 10;
+  box-shadow: inset 0 0 20px rgba(59,255,156,0.3), 0 0 25px rgba(59,255,156,0.5);
+  background: rgba(5,13,22,0.9); margin: 0 auto 14px; display: grid; place-items: center;
+}
+.checkmark-circle svg { width: 40px; height: 40px; fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.checkmark-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: strokeCheck 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.3s forwards; }
+@keyframes strokeCheck { 100% { stroke-dashoffset: 0; } }
+
+#adm h3{font-size:13px;letter-spacing:.14em;color:var(--gold);margin:20px 0 2px;border-top:1px solid var(--line);padding-top:14px}
+#adm label{display:block;font-size:14px;color:var(--cyan);margin:10px 0 4px}
+#adm input[type=text],#adm input[type=password],#adm textarea{width:100%;background:#020609;border:1px solid var(--line);color:var(--text);padding:8px 10px;font:500 15px Rajdhani,sans-serif}
+#adm input[type=file]{width:100%;background:#020609;border:1px solid var(--line);color:var(--text);padding:8px;font:500 14px Rajdhani,sans-serif;cursor:pointer;margin-top:4px}
+#adm textarea{min-height:75px;resize:vertical}
+#adm input:focus,#adm textarea:focus{outline:1px solid var(--cyan)}
+#adm .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+#adm .btn{padding:10px 18px;font-size:12px}
+#log{margin-top:10px;font:13px/1.5 ui-monospace,Consolas,monospace;color:var(--gold);white-space:pre-wrap}
+
+.file-status-box{display:flex;align-items:center;justify-content:space-between;background:#020609;border:1px solid var(--line);padding:8px 12px;margin-top:6px}
+#fileStatus{color:var(--cyan);font-size:14px;word-break:break-all}
+.delete-file-btn{background:none;border:0;color:var(--red);cursor:pointer;font-size:16px;font-weight:bold;padding:2px 6px;transition:all .2s}
+.delete-file-btn:hover{color:#fff;background:var(--red)}
+
+.admin-lang-tabs{display:flex;gap:8px;margin-bottom:12px}
+.admin-tab-btn{background:#020609;border:1px solid var(--line);color:var(--dim);padding:7px 14px;cursor:pointer;font:600 13px Rajdhani,sans-serif;transition:all .2s}
+.admin-tab-btn.active{background:var(--cyan);color:#021018;border-color:var(--cyan)}
+
+/* MOBİL YETKİLENDİRME EKRANI */
+#mobileAuthScreen{display:none;min-height:100vh;place-items:center;padding:24px;position:relative;z-index:200}
+.mobile-hud-card{
+  background:rgba(5,13,22,0.92);border:1px solid var(--cyan);max-width:420px;width:100%;padding:36px 26px;text-align:center;
+  box-shadow:0 0 60px rgba(59,230,255,0.22), inset 0 0 30px rgba(59,230,255,0.06);
+  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
+  backdrop-filter:blur(10px);
+}
+.mobile-hud-card h1{font-size:24px;letter-spacing:.18em;margin-bottom:6px;text-shadow:0 0 15px var(--cyan)}
+.mobile-hud-sub{font-family:Orbitron,sans-serif;font-size:11px;color:var(--gold);letter-spacing:.2em;margin-bottom:24px}
+.totp-input{
+  width:100%;background:#020609;border:1px solid var(--cyan);color:#fff;font-family:Orbitron,sans-serif;
+  font-size:32px;letter-spacing:0.35em;text-align:center;padding:16px 10px;margin:16px 0 22px;
+  box-shadow:inset 0 0 15px rgba(59,230,255,0.15);outline:none;
+}
+.totp-input:focus{border-color:var(--gold);box-shadow:0 0 20px rgba(255,179,64,0.35)}
+.mobile-msg{margin-top:16px;font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.08em;line-height:1.6}
+.mobile-msg.err{color:var(--red);text-shadow:0 0 10px rgba(212,32,47,0.5)}
+.mobile-msg.ok{color:var(--green);text-shadow:0 0 15px rgba(59,255,156,0.5)}
+
+/* Laptop / küçük ekran otomatik uyum */
+@media (max-width:1600px),(max-height:820px){
+  body{font-size:16px}
+  .about{font-size:18px}
+  .feat div{padding:20px 18px}
+  .feat p{font-size:15px}
+  section{padding:60px 0}
+  .wrap{max-width:1040px}
+  .btn{padding:13px 28px;font-size:13px}
+}
+
+/* Giriş ekranı: her ekranda ilk tasarımdaki gibi büyük ve tam görünür (otomatik ölçek) */
+@media (min-width:900px){
+  .hero{--u:min(calc(100vh / 907), calc(100vw / 1912));padding:calc(48 * var(--u)) 24px}
+  .hero-inner{max-width:calc(960 * var(--u))}
+  .reactor{width:calc(440 * var(--u));margin:0 auto calc(16 * var(--u))}
+  h1{font-size:calc(112 * var(--u))}
+  .tag{font-size:calc(24 * var(--u));max-width:calc(680 * var(--u));margin:calc(6 * var(--u)) auto calc(18 * var(--u))}
+  .term{font-size:calc(16 * var(--u));min-height:calc(24 * var(--u))}
+  .down{font-size:calc(16 * var(--u));margin-top:calc(36 * var(--u));gap:calc(8 * var(--u))}
+  .down i{width:calc(12 * var(--u));height:calc(12 * var(--u))}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div id="mobileAuthScreen">
+  <div class="mobile-hud-card">
+    <canvas id="rxMobile" width="400" height="400" style="width:120px;height:120px;margin:0 auto 12px;display:block"></canvas>
+    <h1>JARVIS</h1>
+    <div class="mobile-hud-sub">SECURITY AUTHORIZATION</div>
+    <p style="color:var(--text);font-size:17px;margin-bottom:8px">Google Authenticator uygulamasındaki <b>Jarvis Yönetici Paneli</b> kodunu girin:</p>
+    <input type="tel" id="mobileTotpInput" class="totp-input" maxlength="6" placeholder="000000" autocomplete="one-time-code" inputmode="numeric">
+    <button type="button" class="btn" id="mobileVerifyBtn" style="width:100%">ERİŞİMİ ONAYLA</button>
+    <div id="mobileAuthMsg" class="mobile-msg"></div>
+  </div>
+</div>
+
+<div id="mainSiteWrapper">
+  <div class="lang-select">
+    <button class="lang-btn" id="btnTr" type="button"><img src="https://flagcdn.com/w40/tr.png" alt="TR"> TR</button>
+    <button class="lang-btn active" id="btnEn" type="button"><img src="https://flagcdn.com/w40/gb.png" alt="EN"> EN</button>
+  </div>
+
+  <header class="hero">
+  <div class="hero-inner">
+    <canvas class="reactor" id="rx" width="1000" height="1000" aria-hidden="true"></canvas>
+    <h1 data-k="title"></h1>
+    <p class="tag" data-k="tagline"></p>
+    <p class="term" id="term"></p>
+    <a class="down" href="#hakkinda"><span data-k="scroll"></span><i></i></a>
+  </div>
+  </header>
+
+  <section id="hakkinda"><div class="wrap">
+   <h2 data-k="aboutTitle"></h2>
+   <p class="about" data-k="about"></p>
+  </div></section>
+
+  <section><div class="wrap">
+   <h2 data-k="featTitle"></h2>
+   <div class="feat" id="feat"></div>
+  </div></section>
+
+  <section><div class="wrap">
+   <h2 data-k="updTitle"></h2>
+   <p class="meta" style="margin:-8px 0 16px"><span id="verLabel">Version</span> <b id="ver"></b></p>
+   <p class="notes" data-k="notes"></p>
+  </div></section>
+
+  <section id="indir"><div class="wrap dl">
+   <h2 data-k="dlTitle"></h2>
+   <p class="d" data-k="dlText"></p>
+   <button class="btn" id="triggerDlBtn" type="button"><span data-k="dlButton"></span></button>
+   <p class="meta" style="margin-top:14px"><span id="verLabel2">Version</span> <b id="ver2"></b></p>
+  </div></section>
+
+  <footer><div class="wrap">© JARVIS Customized By Toprak YAMAN All Rights Reserved</div></footer>
+
+  <div id="modalOverlay">
+    <div id="modalContent">
+      <h3 data-k="modalTitle">SECURITY & API WARNING</h3>
+      <p data-k="modalText">JARVIS operates using the Google API. Please visit the link below to acquire your API key.</p>
+      <a href="https://aistudio.google.com/api-keys" target="_blank" class="api-link" id="apiLinkBtn">https://aistudio.google.com/api-keys</a>
+      <div class="modal-actions">
+        <button class="btn" id="proceedDlBtn" type="button" disabled data-k="modalProceed">PROCEED TO DOWNLOAD</button>
+        <button class="btn ghost" id="closeModalBtn" type="button" data-k="modalClose">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="downloadOverlay">
+    <div class="download-screen-content">
+      <canvas class="download-screen-reactor" id="rxDownload" width="600" height="600" aria-hidden="true"></canvas>
+      <div id="downloadScreenMsg" data-k="thankYouText">JARVIS'i indirdiğiniz için teşekkür ederiz!</div>
+    </div>
+  </div>
+
+  <aside id="adm" aria-label="Yönetici paneli">
+   <div class="adm-header">
+    <h2>YÖNETİCİ MODU</h2>
+   </div>
+
+   <div id="setupAuthGate" style="display:none">
+    <div class="qr-hud-box" id="setupHudBox">
+      <h3 style="border:0;margin:0 0 8px;padding:0;color:var(--cyan)">İLK KURULUM: AUTHENTICATOR BAĞLA</h3>
+      <p style="font-size:15px;color:var(--text)">Telefonunuzdaki <b>Google Authenticator</b> uygulamasını açın ve aşağıdaki QR kodu okutun. Listede <b>"Jarvis Yönetici Paneli"</b> olarak eklenecektir.</p>
+      <div class="qr-canvas-wrap" id="setupQrContainer"></div>
+      <p style="font-size:14px;color:var(--gold)">Ekledikten sonra uygulamadaki 6 haneli kodu aşağıya girerek kurulumu tamamlayın:</p>
+      <input type="tel" id="setupVerifyCode" class="totp-input" style="font-size:24px;padding:10px;margin:12px 0" maxlength="6" placeholder="000000" inputmode="numeric">
+      <button class="btn" id="confirmSetupBtn" type="button" style="width:100%">DOĞRULA VE KAYDET</button>
+      <div id="setupErr" style="color:var(--red);margin-top:10px;font-weight:600"></div>
+    </div>
+    <div class="row"><button class="btn ghost" id="closeSetupBtn" type="button">KAPAT</button></div>
+   </div>
+
+   <div id="qrLoginGate" style="display:none">
+    <div class="qr-hud-box" id="loginHudBox">
+      <h3 style="border:0;margin:0 0 8px;padding:0;color:var(--cyan)">MOBİL YETKİLENDİRME GEREKLİ</h3>
+      <p style="font-size:15px;color:var(--text)">Telefonunuzun kamerası ile bu QR kodu okutun ve açılan ekranda Authenticator kodunuzu girin.</p>
+      
+      <div id="loginQrArea">
+        <div class="qr-canvas-wrap" id="loginQrContainer"></div>
+        <div class="qr-timer" id="qrTimerText">YENİLENME: 45s</div>
+        <div class="qr-status">● TELEFON ONAYI BEKLENİYOR...</div>
+      </div>
+
+      <div class="success-check-wrap" id="successCheckArea">
+        <div class="checkmark-circle">
+          <svg viewBox="0 0 52 52">
+            <path class="checkmark-check" d="M14 27 l10 10 l16 -20"/>
+          </svg>
+        </div>
+        <div style="font-family:Orbitron,sans-serif;color:var(--green);font-size:18px;letter-spacing:.12em;text-shadow:0 0 15px rgba(59,255,156,0.6)">DOĞRULAMA TAMAMLANDI!</div>
+        <p style="color:var(--text);font-size:15px;margin-top:6px">Yönetici paneline hoş geldiniz...</p>
+      </div>
+
+    </div>
+    <div class="row"><button class="btn ghost" id="gc" type="button">KAPAT</button></div>
+   </div>
+
+   <div id="panel" style="display:none">
+    <div style="margin-top:10px">
+      <label>Yönetim Modu / Sekme:</label>
+      <div class="admin-lang-tabs">
+       <button type="button" class="admin-tab-btn active" id="admTabTr">Türkçe (TR)</button>
+       <button type="button" class="admin-tab-btn" id="admTabEn">English (EN)</button>
+       <button type="button" class="admin-tab-btn" id="admTabStats">İndirme Sayacı</button>
+      </div>
+    </div>
+
+    <div id="contentFieldsContainer">
+      <div id="fields"></div>
+      
+      <h3>SETUP DOSYASI SEÇ (ORTAK)</h3>
+      <label for="setupFile">Bilgisayardan Jarvis Setup (.exe) Seç:</label>
+      <input type="file" id="setupFile" accept=".exe">
+      
+      <div class="file-status-box">
+        <span id="fileStatus">Dosya seçilmedi.</span>
+        <button type="button" id="removeFileBtn" class="delete-file-btn" title="Mevcut Dosyayı Kalıcı Olarak Sil" style="display:none;">✕</button>
+      </div>
+
+      <h3>GÜVENLİK & AUTHENTICATOR</h3>
+      <p style="font-size:14px;color:var(--dim);margin:8px 0 12px">Google Authenticator eşleşmesini sıfırlamak ve yeni bir QR kod oluşturmak için aşağıdaki butonu kullanın:</p>
+      <button class="btn danger" id="resetAuthBtn" type="button" style="width:100%">AUTHENTICATOR SIFIRLA / YENİ QR OLUŞTUR</button>
+    </div>
+
+    <div id="statsFieldsContainer" style="display:none">
+      <h3>İNDİRME İSTATİSTİKLERİ</h3>
+      <div class="qr-hud-box" style="text-align:left;padding:20px;margin-top:12px">
+        <p style="font-size:15px;color:var(--text);margin-bottom:8px">Toplam İndirme Sayısı:</p>
+        <div id="statsDownloadCount" style="font-family:Orbitron,sans-serif;font-size:32px;color:var(--cyan);margin-bottom:16px">0</div>
+        <button class="btn danger" id="resetDownloadCountBtn" type="button" style="width:100%">İNDİRME SAYISINI SIFIRLA</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;padding-bottom:10px;"><button class="btn" id="save" type="button">KAYDET</button><button class="btn ghost" id="close" type="button">KAPAT</button></div>
+    <div id="log"></div>
+   </div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const SUPABASE_URL = "https://qqwchehakxkhagogtlqb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_CK3J1b7oCEd2hr7Me24S6g_Tgs5ieYz";
+let supabaseClient = null;
+try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.log(e); }
+
+const $=id=>document.getElementById(id);
+
+// Tüm yönetici işlemleri sunucu tarafındaki "admin" fonksiyonu üzerinden yapılır
+async function api(action, payload = {}) {
+  const res = await fetch(SUPABASE_URL + "/functions/v1/admin", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+    body: JSON.stringify({ action, ...payload })
+  });
+  let data = {};
+  try { data = await res.json(); } catch(e) {}
+  if (!res.ok) { const err = new Error(data.error || "error"); err.status = res.status; throw err; }
+  return data;
+}
+
+function generateBase32Secret(len = 20) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  const arr = new Uint8Array(len);
+  crypto.getRandomValues(arr);
+  return Array.from(arr, b => chars[b % 32]).join("");
+}
+
+function base32ToBytes(base32) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+  let bits = "";
+  const clean = base32.replace(/=+$/, "").toUpperCase();
+  for (let i = 0; i < clean.length; i++) {
+    const val = alphabet.indexOf(clean[i]);
+    if (val >= 0) bits += val.toString(2).padStart(5, "0");
+  }
+  const bytes = new Uint8Array(Math.floor(bits.length / 8));
+  for (let i = 0; i < bytes.length; i++) {
+    bytes[i] = parseInt(bits.substr(i * 8, 8), 2);
+  }
+  return bytes;
+}
+
+async function generateTOTP(secret, windowOffset = 0) {
+  const keyBytes = base32ToBytes(secret);
+  const epoch = Math.floor(Date.now() / 1000);
+  const counter = Math.floor(epoch / 30) + windowOffset;
+  const counterBytes = new Uint8Array(8);
+  let temp = counter;
+  for (let i = 7; i >= 0; i--) {
+    counterBytes[i] = temp & 0xff;
+    temp = Math.floor(temp / 256);
+  }
+  const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+  const hmac = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, counterBytes));
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const code = (((hmac[offset] & 0x7f) << 24) | ((hmac[offset + 1] & 0xff) << 16) | ((hmac[offset + 2] & 0xff) << 8) | (hmac[offset + 3] & 0xff)) % 1000000;
+  return String(code).padStart(6, "0");
+}
+
+async function verifyTOTP(secret, inputCode) {
+  if (!secret || !inputCode || inputCode.length !== 6) return false;
+  for (let offset of [-1, 0, 1]) {
+    const valid = await generateTOTP(secret, offset);
+    if (valid === inputCode) return true;
+  }
+  return false;
+}
+
+// Otomatik ve ekrandan ekrana kusursuz adapte olan Reaktör Motoru
+function startReactor(canvasId, baseSize, speed = 0.012) {
+  const cv = $(canvasId); if(!cv) return;
+  const x = cv.getContext("2d");
+  
+  function resizeCanvas() {
+    const rect = cv.getBoundingClientRect();
+    const displaySize = rect.width > 0 ? rect.width : baseSize;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = displaySize * dpr;
+    cv.height = displaySize * dpr;
+    x.scale(dpr, dpr);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let a = 0;
+  function frame() {
+    const displaySize = cv.getBoundingClientRect().width || baseSize;
+    if(displaySize <= 0) return;
+    const c = displaySize / 2;
+    const scale = displaySize / 840;
+
+    x.clearRect(0, 0, displaySize, displaySize); x.globalAlpha = 1; x.shadowBlur = 0;
+    const g = x.createRadialGradient(c, c, 10 * scale, c, c, 300 * scale);
+    g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(.2, "#3be6ffaa"); g.addColorStop(1, "#3be6ff00");
+    x.fillStyle = g; x.beginPath(); x.arc(c, c, 300 * scale, 0, 7); x.fill();
+    x.shadowColor = "#3be6ff"; x.shadowBlur = 18 * scale;
+    for (let i = 0; i < 10; i++) {
+      x.beginPath(); x.arc(c, c, 380 * scale, a * .3 + i * Math.PI / 5, a * .3 + i * Math.PI / 5 + Math.PI / 5 - .12);
+      x.lineWidth = 16 * scale; x.strokeStyle = "#3be6ff"; x.globalAlpha = .55; x.stroke();
+    }
+    x.setLineDash([3 * scale, 9 * scale]);
+    x.beginPath(); x.arc(c, c, 345 * scale, 0, 6.283);
+    x.lineWidth = 6 * scale; x.strokeStyle = "#3be6ff"; x.globalAlpha = .6; x.stroke();
+    x.setLineDash([]);
+    
+    x.beginPath(); x.arc(c, c, 310 * scale, a * 1.4, a * 1.4 + 1.3);
+    x.lineWidth = 4 * scale; x.strokeStyle = "#ffb340"; x.globalAlpha = .95; x.stroke();
+    x.beginPath(); x.arc(c, c, 310 * scale, a * 1.4 + 3.14, a * 1.4 + 3.14 + .5);
+    x.lineWidth = 4 * scale; x.strokeStyle = "#ffb340"; x.globalAlpha = .6; x.stroke();
+
+    x.beginPath(); x.arc(c, c, 215 * scale, 0, 6.283);
+    x.lineWidth = 22 * scale; x.strokeStyle = "#0e4f66"; x.globalAlpha = 1; x.stroke();
+
+    for (let i = 0; i < 10; i++) {
+      const t = i * Math.PI / 5 + a * .12;
+      x.save(); x.translate(c, c); x.rotate(t); x.fillStyle = "#bff8ff"; x.globalAlpha = .9;
+      x.fillRect(205 * scale, -8 * scale, 22 * scale, 16 * scale); x.restore();
+    }
+    
+    x.beginPath(); x.arc(c, c, 150 * scale, 0, 6.283);
+    x.lineWidth = 5 * scale; x.strokeStyle = "#3be6ff"; x.globalAlpha = .9; x.stroke();
+    
+    x.beginPath(); x.arc(c, c, 110 * scale, -a * 2, -a * 2 + 2.2);
+    x.lineWidth = 3 * scale; x.strokeStyle = "#fff"; x.globalAlpha = .9; x.stroke();
+
+    const k = x.createRadialGradient(c, c, 0, c, c, 90 * scale);
+    k.addColorStop(0, "#fff"); k.addColorStop(.55, "#dffcff"); k.addColorStop(1, "#3be6ff33");
+    x.globalAlpha = .75 + .25 * Math.sin(a * 3); x.fillStyle = k; x.beginPath(); x.arc(c, c, 88 * scale, 0, 7); x.fill();
+    a += speed;
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+const urlParams = new URLSearchParams(window.location.search);
+const mobileSessionId = urlParams.get("auth_session");
+
+if (mobileSessionId) {
+  $("mainSiteWrapper").style.display = "none";
+  $("mobileAuthScreen").style.display = "grid";
+  document.body.classList.add("loaded");
+  startReactor("rxMobile", 220, 0.018);
+  $("mobileTotpInput").focus();
+
+  async function handleMobileVerify() {
+    const code = $("mobileTotpInput").value.trim();
+    const msgEl = $("mobileAuthMsg");
+    if (code.length !== 6) {
+      msgEl.className = "mobile-msg err";
+      msgEl.textContent = "LÜTFEN 6 HANELİ KODU GİRİN";
+      return;
+    }
+    $("mobileVerifyBtn").disabled = true;
+    msgEl.className = "mobile-msg";
+    msgEl.style.color = "var(--cyan)";
+    msgEl.textContent = "DOĞRULANIYOR...";
+
+    try {
+      await api('login_approve', { session_id: mobileSessionId, code });
+      msgEl.className = "mobile-msg ok";
+      msgEl.innerHTML = "✓ DOĞRULAMA TAMAMLANDI!<br><span style='color:var(--text);font-family:Rajdhani,sans-serif;font-size:17px'>Yönetici paneline hoş geldiniz. İşleminize bilgisayarınızdan devam edebilirsiniz.</span>";
+      $("mobileTotpInput").disabled = true;
+    } catch (err) {
+      msgEl.className = "mobile-msg err";
+      if (err.status === 401) msgEl.textContent = "HATALI VEYA SÜRESİ DOLMUŞ KOD!";
+      else if (err.status === 429) msgEl.textContent = "ÇOK FAZLA HATALI DENEME! 10 DAKİKA BEKLEYİN.";
+      else if (err.status === 404) msgEl.textContent = "OTURUM SÜRESİ DOLDU! BİLGİSAYARDAKİ QR KODU YENİLEYİN.";
+      else if (err.status === 409) msgEl.textContent = "SİSTEMDE AUTHENTICATOR ANAHTARI BULUNAMADI!";
+      else msgEl.textContent = "BAĞLANTI HATASI OLUŞTU!";
+      $("mobileVerifyBtn").disabled = false;
+    }
+  }
+
+  $("mobileVerifyBtn").onclick = handleMobileVerify;
+  $("mobileTotpInput").onkeydown = e => { if (e.key === "Enter") handleMobileVerify(); };
+}
+
+const LANGS = {
+  tr: {
+    title: "JARVIS", tagline: "Sesinle yönettiğin, Türkçe konuşan kişisel yapay zeka asistanın.", term: "> Günaydın Bay Toprak. Tüm sistemler çevrimiçi.", scroll: "Detaylar için aşağı kaydır",
+    aboutTitle: "JARVIS NEDİR", about: "JARVIS, bilgisayarında çalışan kişisel yapay zeka asistanıdır. Konuşursun, o dinler; sorarsın, o yanıtlar ve sesli cevap verir.\nHava durumunu, saati ve günlük işlerini tek komutla önüne getirir.",
+    featTitle: "YETENEKLER", features: "Sesli komut | Mikrofonla konuş, JARVIS anlasın ve sesli yanıt versin.\nYapay zeka beyni | Gemini destekli, sohbet eden ve soruları yanıtlayan akıllı çekirdek.\nCanlı veri | Bulunduğun yerin anlık hava durumu ve sistem bilgileri.\nHızlı komutlar | Sık yaptığın işler için tek dokunuşluk düğmeler.\nFilm kalitesinde arayüz | Açılış sekansı, ark reaktörü ve HUD paneller.\nTürkçe konuşur | Tüm yanıtlar Türkçe, sana adınla hitap eder.\nJARVIS WhatsApp üzerinden mesaj gönderebilir | Seçtiğin herhangi bir kişiye, bilgisayarındaki WhatsApp Web uygulamasını kullanarak mesaj yazabilir ve gönderebilir.",
+    updTitle: "SON GÜNCELLEME", version: "3.0", notes: "v3.0 sürümü yayında.",
+    dlTitle: "SİSTEMİ BAŞLAT", dlText: "Kurulum dosyasını indir, çalıştır, JARVIS bilgisayarında hazır olsun.", dlButton: "JARVIS SETUP İNDİR",
+    modalTitle: "GÜVENLİK VE API UYARISI",
+    modalText: "JARVIS Google API ile çalışmaktadır. Lütfen aşağıdaki bağlantıya giderek API anahtarınızı alın.",
+    thankYouText: "JARVIS'i indirdiğiniz için teşekkür ederiz!",
+    modalProceed: "İNDİRMEYE DEVAM ET", modalClose: "KAPAT", footer: "JARVIS", totp_secret: ""
+  },
+  en: {
+    title: "JARVIS", tagline: "Your voice-controlled, English-speaking personal AI assistant.", term: "> Good morning Mr. Toprak. All systems online.", scroll: "Scroll down for details",
+    aboutTitle: "WHAT IS JARVIS", about: "JARVIS is a personal AI assistant running on your computer. You speak, it listens; you ask, it answers with voice.\nBrings weather, time and daily tasks to your fingertips with a single command.",
+    featTitle: "CAPABILITIES", features: "Voice command | Speak through mic, JARVIS understands and replies.\nAI Brain | Gemini powered smart conversational core.\nLive data | Local weather and system info.\nQuick commands | One-tap buttons for frequent tasks.\nCinematic HUD | Boot sequence, arc reactor and panels.\nBilingual | Communicates fluently, addresses you by name.\nJARVIS can send messages via WhatsApp | It can compose and send messages to any contact you choose, using the WhatsApp Web application on your computer.",
+    updTitle: "LATEST UPDATE", version: "3.0", notes: "v3.0 release live.",
+    dlTitle: "INITIALIZE SYSTEM", dlText: "Download setup file, run it, and get JARVIS ready on your PC.", dlButton: "JARVIS SETUP",
+    modalTitle: "SECURITY & API WARNING",
+    modalText: "JARVIS operates using the Google API. Please visit the link below to acquire your API key.",
+    thankYouText: "Thank you for downloading JARVIS!",
+    modalProceed: "PROCEED TO DOWNLOAD", modalClose: "CLOSE", footer: "JARVIS", totp_secret: ""
+  }
+};
+
+let currentLang = "en";
+try { const sl = localStorage.getItem("jarvis_lang"); if (sl === "tr" || sl === "en") currentLang = sl; } catch(e) {}
+let activeAdminMode = "tr";
+let C = JSON.parse(JSON.stringify(LANGS));
+let savedExeUrl = "";
+let adminToken = "";
+let setupPassword = "";
+let downloadCount = 0;
+
+const FIELDS=[["ANA SAYFA"],["title","Ana başlık"],["tagline","Slogan"],["term","Daktilo satırı"],["scroll","Aşağı kaydır yazısı"],
+["BÖLÜMLER"],["aboutTitle","Hakkında başlığı"],["about","Hakkında yazısı","t"],["featTitle","Yetenekler başlığı"],["features","Yetenekler (her satır: Başlık | açıklama)","t6"],
+["updTitle","Güncelleme başlığı"],["version","Sürüm numarası"],["notes","Güncelleme notları","t"],
+["İNDİRME & UYARI"],["dlTitle","İndirme başlığı"],["dlText","İndirme açıklaması","t"],["dlButton","Buton yazısı"],["modalTitle","Uyarı penceresi başlığı"],["modalText","Uyarı penceresi metni","t"],["thankYouText","İndirme teşekkür mesajı","t"],["modalProceed","Devam et buton yazısı"],["modalClose","Kapat buton yazısı"],
+["GÖRÜNÜM"],["footer","Alt yazı"]];
+
+function switchLang(lang) {
+  if(currentLang === lang) return;
+  document.body.classList.add("fade");
+  setTimeout(() => {
+    currentLang = lang;
+    try { localStorage.setItem("jarvis_lang", lang); } catch(e) {}
+    $("btnTr").classList.toggle("active", lang === 'tr');
+    $("btnEn").classList.toggle("active", lang === 'en');
+    render();
+    document.body.classList.remove("fade");
+  }, 300);
+}
+
+$("btnTr").onclick = () => switchLang('tr');
+$("btnEn").onclick = () => switchLang('en');
+
+function switchAdminMode(mode) {
+  saveFormToMemory();
+  activeAdminMode = mode;
+  $("admTabTr").classList.toggle("active", mode === 'tr');
+  $("admTabEn").classList.toggle("active", mode === 'en');
+  $("admTabStats").classList.toggle("active", mode === 'stats');
+
+  $("panel").style.display = "block";
+
+  if(mode === 'stats') {
+    $("contentFieldsContainer").style.display = "none";
+    $("statsFieldsContainer").style.display = "block";
+    $("statsDownloadCount").textContent = downloadCount;
+  } else {
+    $("statsFieldsContainer").style.display = "none";
+    $("contentFieldsContainer").style.display = "block";
+    buildForm();
+  }
+}
+
+$("admTabTr").onclick = () => switchAdminMode('tr');
+$("admTabEn").onclick = () => switchAdminMode('en');
+$("admTabStats").onclick = () => switchAdminMode('stats');
+
+function render(){
+  const d = C[currentLang];
+  document.querySelectorAll("[data-k]").forEach(e=>{
+    const key = e.dataset.k;
+    if(d[key] !== undefined) e.textContent = d[key];
+  });
+  document.title = d.title;
+  $("ver").textContent = $("ver2").textContent = "v" + d.version;
+  $("verLabel").textContent = currentLang === 'en' ? "Version" : "Sürüm";
+  $("verLabel2").textContent = currentLang === 'en' ? "Version" : "Sürüm";
+  
+  const f = $("feat"); f.innerHTML = "";
+  if(d.features) {
+    d.features.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
+      const [t,...txt] = l.split("|"), x = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p");
+      h.textContent = t.trim(); p.textContent = txt.join("|").trim(); x.append(h,p); f.append(x);
+    });
+  }
+  typeLine();
+}
+
+let tt; function typeLine(){clearInterval(tt); const s = C[currentLang].term || "", el = $("term"); let i = 0; el.textContent = ""; tt = setInterval(()=>{el.textContent = s.slice(0,++i); if(i>=s.length) clearInterval(tt)}, 45)}
+
+function initScrollObserver() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("reveal"); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll("section").forEach(sec => observer.observe(sec));
+}
+
+let apiLinkClicked = false;
+$("triggerDlBtn").onclick = () => { apiLinkClicked = false; $("proceedDlBtn").disabled = true; $("modalOverlay").style.display = "grid"; };
+$("closeModalBtn").onclick = () => { $("modalOverlay").style.display = "none"; };
+$("apiLinkBtn").onclick = () => { apiLinkClicked = true; };
+window.addEventListener("focus", () => { if (apiLinkClicked) $("proceedDlBtn").disabled = false; });
+
+$("proceedDlBtn").onclick = async () => {
+  if($("proceedDlBtn").disabled) return;
+  if (!savedExeUrl) { alert("Hata: Henüz buluta bir setup dosyası yüklenmemiş!"); $("modalOverlay").style.display = "none"; return; }
+  
+  downloadCount++;
+  try { await api('track_download'); } catch(e) { console.log(e); }
+
+  $("modalOverlay").style.display = "none";
+  $("downloadOverlay").classList.add("show");
+  const a = document.createElement('a'); a.href = savedExeUrl; a.download = "JARVIS SETUP.EXE";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => { $("downloadOverlay").classList.remove("show"); }, 4000);
+};
+
+async function initSite(){
+  if(mobileSessionId) return;
+  try{
+    if(supabaseClient) {
+      const { data } = await supabaseClient.from('jarvis_settings').select('*');
+      if(data && data.length > 0){
+        data.forEach(row => {
+          if(row.key.startsWith("tr_")) {
+            const k = row.key.replace("tr_", "");
+            if(C.tr[k] !== undefined && row.value !== null) C.tr[k] = row.value;
+          } else if(row.key.startsWith("en_")) {
+            const k = row.key.replace("en_", "");
+            if(C.en[k] !== undefined && row.value !== null) C.en[k] = row.value;
+          } else if(row.key === "saved_exe_url") {
+            savedExeUrl = row.value;
+          } else if(row.key === "totp_secret") {
+            /* anahtar artık sunucuda tutulur, tarayıcıya hiç gelmez */
+          } else if(row.key === "download_count") {
+            downloadCount = parseInt(row.value) || 0;
+          } else if(row.key !== "cyan" && row.key !== "gold") {
+            C.tr[row.key] = row.value; C.en[row.key] = row.value;
+          }
+        });
+      }
+    }
+  }catch(e){console.log(e);}
+
+  $("btnTr").classList.toggle("active", currentLang === 'tr');
+  $("btnEn").classList.toggle("active", currentLang === 'en');
+  render();
+  updateFileStatusUI();
+  document.body.classList.add("loaded");
+  initScrollObserver();
+  startReactor("rx", 840, 0.012);
+  startReactor("rxDownload", 560, 0.015);
+}
+
+initSite();
+
+function updateFileStatusUI() {
+  if(savedExeUrl) {
+    $("fileStatus").textContent = "Aktif Bulut Dosyası Mevcut (JARVIS SETUP.EXE)";
+    $("removeFileBtn").style.display = "block";
+  } else {
+    $("fileStatus").textContent = "Dosya seçilmedi.";
+    $("removeFileBtn").style.display = "none";
+  }
+}
+
+const adm = $("adm");
+let qrRefreshTimer = null;
+let countdownInterval = null;
+let pollInterval = null;
+let tempNewSecret = "";
+
+function stopQrTimers() {
+  if (qrRefreshTimer) clearInterval(qrRefreshTimer);
+  if (countdownInterval) clearInterval(countdownInterval);
+  if (pollInterval) clearInterval(pollInterval);
+}
+
+function closeAdminPanel() {
+  stopQrTimers();
+  adm.classList.remove("open");
+}
+
+function showAdminContentPanelWithSuccess() {
+  stopQrTimers();
+  $("loginHudBox").classList.add("success");
+  $("loginQrArea").style.display = "none";
+  $("successCheckArea").classList.add("show");
+
+  setTimeout(() => {
+    $("setupAuthGate").style.display = "none";
+    $("qrLoginGate").style.display = "none";
+    switchAdminMode('tr');
+    adm.classList.add("open");
+  }, 4000);
+}
+
+async function startAuthenticatorSetup() {
+  $("qrLoginGate").style.display = "none";
+  $("panel").style.display = "none";
+  $("setupAuthGate").style.display = "block";
+  $("setupErr").textContent = "";
+  $("setupVerifyCode").value = "";
+  $("setupQrContainer").innerHTML = "";
+
+  if (!adminToken && !setupPassword) {
+    const pw = prompt("Kurulum şifresini girin:");
+    if (!pw) { closeAdminPanel(); return; }
+    setupPassword = pw;
+  }
+
+  try {
+    const r = await api('setup_begin', { token: adminToken, setup_password: setupPassword });
+    tempNewSecret = r.secret;
+  } catch (err) {
+    setupPassword = "";
+    $("setupErr").textContent = err.status === 401 ? "Kurulum şifresi hatalı!" : err.status === 429 ? "Çok fazla hatalı deneme! 10 dakika bekleyin." : "Bağlantı hatası!";
+    return;
+  }
+
+  const issuer = encodeURIComponent("Jarvis Yönetici Paneli");
+  const account = encodeURIComponent("Toprak Yaman");
+  const otpauthUrl = `otpauth://totp/${issuer}:${account}?secret=${tempNewSecret}&issuer=${issuer}&digits=6&period=30`;
+
+  const container = $("setupQrContainer");
+  container.innerHTML = "";
+  new QRCode(container, {
+    text: otpauthUrl,
+    width: 210,
+    height: 210,
+    colorDark: "#020609",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+$("confirmSetupBtn").onclick = async () => {
+  const code = $("setupVerifyCode").value.trim();
+  try {
+    const r = await api('setup_confirm', { code, token: adminToken, setup_password: setupPassword });
+    adminToken = r.token;
+    setupPassword = "";
+  } catch (err) {
+    $("setupErr").textContent = err.status === 429 ? "Çok fazla hatalı deneme! 10 dakika bekleyin." : "Kod hatalı! Lütfen Google Authenticator'daki 6 haneli kodu kontrol edin.";
+    return;
+  }
+
+  $("setupAuthGate").style.display = "none";
+  switchAdminMode('tr');
+  adm.classList.add("open");
+  $("log").textContent = "✓ Google Authenticator başarıyla bağlandı!";
+};
+
+async function generateLoginSessionQR() {
+  stopQrTimers();
+  $("loginHudBox").classList.remove("success");
+  $("successCheckArea").classList.remove("show");
+  $("loginQrArea").style.display = "block";
+
+  let session;
+  try {
+    session = await api('login_start');
+  } catch (err) {
+    $("qrTimerText").textContent = "BAĞLANTI HATASI";
+    return;
+  }
+
+  const baseUrl = window.location.origin + window.location.pathname;
+  const mobileAuthUrl = `${baseUrl}?auth_session=${session.session_id}`;
+
+  pollInterval = setInterval(async () => {
+    try {
+      const r = await api('login_status', { session_id: session.session_id, poll_secret: session.poll_secret });
+      if (r.approved && r.token) {
+        adminToken = r.token;
+        showAdminContentPanelWithSuccess();
+      }
+    } catch (e) {}
+  }, 2000);
+
+  const container = $("loginQrContainer");
+  container.innerHTML = "";
+  new QRCode(container, {
+    text: mobileAuthUrl,
+    width: 210,
+    height: 210,
+    colorDark: "#020609",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  let timeLeft = 45;
+  $("qrTimerText").textContent = `YENİLENME: ${timeLeft}s`;
+  countdownInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft <= 0) {
+      generateLoginSessionQR();
+    } else {
+      $("qrTimerText").textContent = `YENİLENME: ${timeLeft}s`;
+    }
+  }, 1000);
+}
+
+async function openAdm() {
+  $("setupFile").value = "";
+  updateFileStatusUI();
+  $("setupAuthGate").style.display = "none";
+  $("panel").style.display = "none";
+  adm.classList.add("open");
+
+  let configured = true;
+  try {
+    configured = (await api('has_secret')).configured;
+  } catch (e) {
+    $("qrLoginGate").style.display = "block";
+    $("qrTimerText").textContent = "BAĞLANTI HATASI";
+    return;
+  }
+
+  if (!configured) {
+    adminToken = "";
+    $("qrLoginGate").style.display = "none";
+    startAuthenticatorSetup();
+  } else {
+    $("qrLoginGate").style.display = "block";
+    generateLoginSessionQR();
+  }
+}
+
+$("resetAuthBtn").onclick = async () => {
+  if (!confirm("Yeni bir Google Authenticator anahtarı oluşturulacak. Yeni QR kodu okutup doğrulayana kadar eski anahtar geçerli kalır. Emin misin?")) return;
+  startAuthenticatorSetup();
+};
+
+window.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.shiftKey && (e.key === "Y" || e.key === "y")) {
+    e.preventDefault();
+    openAdm();
+  }
+});
+
+$("gc").onclick = $("close").onclick = $("closeSetupBtn").onclick = closeAdminPanel;
+if (location.hash === "#admin" && !mobileSessionId) openAdm();
+
+function buildForm(){
+  const box=$("fields"); box.innerHTML="";
+  FIELDS.forEach(f=>{
+    if(f.length===1){const h=document.createElement("h3"); h.textContent=f[0]; box.append(h); return}
+    const [k,lab,ty]=f;
+    const l=document.createElement("label"); l.textContent = lab + (["footer"].includes(k) ? " (Ortak)" : ` (${activeAdminMode.toUpperCase()})`); l.htmlFor="f_"+k;
+    let i;
+    if(ty&&ty[0]==="t"){i=document.createElement("textarea"); if(ty==="t6") i.style.minHeight="150px"}
+    else{i=document.createElement("input"); i.type="text"}
+    i.id="f_"+k;
+    i.value = ["footer"].includes(k) ? (C.tr[k] || "") : (C[activeAdminMode][k] || "");
+    box.append(l,i)
+  })
+}
+
+function saveFormToMemory(){
+  if(activeAdminMode === 'stats') return;
+  FIELDS.forEach(f=>{
+    if(f.length>1){
+      const k=f[0];
+      const el=$("f_"+k);
+      if(el) {
+        if(["footer"].includes(k)) { C.tr[k]=el.value.trim(); C.en[k]=el.value.trim(); }
+        else { C[activeAdminMode][k]=el.value.trim(); }
+      }
+    }
+  });
+}
+
+$("removeFileBtn").onclick = async () => {
+  if(!confirm("Mevcut setup dosyasını buluttan ve sistemden kalıcı olarak silmek istediğine emin misin?")) return;
+  try {
+    await api('delete_file', { token: adminToken });
+  } catch(err) {
+    $("log").textContent = err.status === 401 ? "Oturum süresi doldu. Paneli kapatıp QR ile yeniden giriş yapın." : "Dosya silinemedi!";
+    return;
+  }
+  savedExeUrl = ""; $("setupFile").value = ""; updateFileStatusUI();
+  $("log").textContent = "Fiziksel dosya buluttan ve veritabanından tamamen silindi!";
+};
+
+$("setupFile").onchange = async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  if (savedExeUrl) {
+    alert("Hata: Sistemde zaten kayıtlı bir setup dosyası var! Yeni dosya yüklemek için önce çarpı (✕) butonuna basarak mevcut dosyayı silmelisiniz.");
+    e.target.value = ""; return;
+  }
+  $("fileStatus").textContent = "Buluta yükleniyor...";
+  if (supabaseClient) {
+    try {
+      const up = await api('upload_url', { token: adminToken });
+      const { error } = await supabaseClient.storage.from('jarvis-files').uploadToSignedUrl(up.path, up.token, file);
+      if (error) throw error;
+      const { data: publicURLData } = supabaseClient.storage.from('jarvis-files').getPublicUrl(up.path);
+      savedExeUrl = publicURLData.publicUrl; updateFileStatusUI();
+      const saved = await saveToCloud();
+      $("fileStatus").textContent = saved ? "Başarıyla Buluta Yüklendi: " + file.name : "Yüklendi ama kaydedilemedi!";
+    } catch (err) {
+      $("fileStatus").textContent = "Yükleme hatası!";
+      console.log(err);
+    }
+  }
+};
+
+$("resetDownloadCountBtn").onclick = async () => {
+  if(!confirm("İndirme sayısını sıfırlamak istediğine emin misin?")) return;
+  try {
+    await api('reset_downloads', { token: adminToken });
+  } catch(err) {
+    $("log").textContent = err.status === 401 ? "Oturum süresi doldu. Paneli kapatıp QR ile yeniden giriş yapın." : "Sıfırlanamadı!";
+    return;
+  }
+  downloadCount = 0;
+  $("statsDownloadCount").textContent = downloadCount;
+  $("log").textContent = "İndirme sayısı başarıyla sıfırlandı!";
+};
+
+async function saveToCloud(){
+  saveFormToMemory();
+  const settings = {};
+  Object.keys(C.tr).forEach(k => { if(k !== "totp_secret") settings["tr_" + k] = String(C.tr[k]); });
+  Object.keys(C.en).forEach(k => { if(k !== "totp_secret") settings["en_" + k] = String(C.en[k]); });
+  settings.footer = String(C.tr.footer);
+  settings.saved_exe_url = String(savedExeUrl);
+  try {
+    await api('save_settings', { token: adminToken, settings });
+    return true;
+  } catch(err) {
+    $("log").textContent = err.status === 401 ? "Oturum süresi doldu. Paneli kapatıp QR ile yeniden giriş yapın." : "Kaydedilemedi! Bağlantı hatası.";
+    return false;
+  }
+}
+
+$("save").onclick=async()=>{
+  saveFormToMemory();
+  const ok = await saveToCloud();
+  render();
+  if (ok) $("log").textContent="Harika! Tüm ayarlar buluta kaydedildi.";
+};
+</script>
+</body>
+</html>
