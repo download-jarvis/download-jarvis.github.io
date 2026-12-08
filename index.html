@@ -3,11 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="r6FARC9DcI7BziB3JmnM9UIMpxBM6L5gOO7pZAabuqA">
+<meta name="google-site-verification" content="HaFBg40-KNILOgG-EWq3tdAU1bDZpDW4ZuuTDic8flY">
 <meta name="google-site-verification" content="suc3Zxzld-DwdgdBzNmUzBXuWG2fBb1ygWfbtizOGBs"/>
 <link rel="icon" type="image/png" href="logo.png">
-<title>Download JARVIS AI Assistant - Official Setup</title>
-<meta name="description" content="Download JARVIS, the ultimate customizable desktop AI assistant for Windows. Fast, smart, and fully feature-packed. Get the latest setup here.">
-<meta name="keywords" content="download jarvis, jarvis ai setup, desktop assistant download, windows ai app, türkçe yapay zeka asistanı">
+<title>Download JARVIS – Voice-Controlled Personal AI Assistant for Windows</title>
+<link rel="canonical" href="https://download-jarvis.github.io/">
+<meta name="description" content="Download JARVIS, a voice-controlled personal AI assistant for Windows powered by Gemini. Speaks Turkish and English, sends WhatsApp messages, and shows live weather and system info.">
+<meta name="keywords" content="download jarvis, jarvis ai, jarvis ai assistant download, jarvis indir, jarvis yapay zeka asistanı, voice assistant for windows, türkçe yapay zeka asistanı, whatsapp voice assistant">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JARVIS">
+<meta property="og:title" content="Download JARVIS – Voice-Controlled Personal AI Assistant">
+<meta property="og:description" content="A voice-controlled personal AI assistant for Windows powered by Gemini. Speaks Turkish and English, sends WhatsApp messages, live weather and system info.">
+<meta property="og:url" content="https://download-jarvis.github.io/">
+<meta property="og:image" content="https://download-jarvis.github.io/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Download JARVIS – Voice-Controlled Personal AI Assistant">
+<meta name="twitter:description" content="A voice-controlled personal AI assistant for Windows powered by Gemini.">
+<meta name="twitter:image" content="https://download-jarvis.github.io/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JARVIS","alternateName":["JARVIS AI Assistant","JARVIS Yapay Zeka Asistanı"],"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows","url":"https://download-jarvis.github.io/","inLanguage":["en","tr"],"description":"JARVIS is a voice-controlled personal AI assistant for Windows powered by Gemini. It speaks Turkish and English, sends WhatsApp messages through WhatsApp Web, and shows live weather and system info.","featureList":["Voice commands","Gemini-powered AI brain","Live weather and system data","Quick command buttons","Cinematic HUD interface","WhatsApp messaging via WhatsApp Web"],"author":{"@type":"Person","name":"Toprak Yaman"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
@@ -231,16 +248,16 @@ footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px;bor
   <header class="hero">
   <div class="hero-inner">
     <canvas class="reactor" id="rx" width="1000" height="1000" aria-hidden="true"></canvas>
-    <h1 data-k="title"></h1>
-    <p class="tag" data-k="tagline"></p>
+    <h1 data-k="title">JARVIS</h1>
+    <p class="tag" data-k="tagline">Your voice-controlled personal AI assistant.</p>
     <p class="term" id="term"></p>
     <a class="down" href="#hakkinda"><span data-k="scroll"></span><i></i></a>
   </div>
   </header>
 
   <section id="hakkinda"><div class="wrap">
-   <h2 data-k="aboutTitle"></h2>
-   <p class="about" data-k="about"></p>
+   <h2 data-k="aboutTitle">WHAT IS JARVIS</h2>
+   <p class="about" data-k="about">JARVIS is a personal AI assistant for Windows powered by Gemini. You speak, it listens and answers with voice. It speaks Turkish and English, sends WhatsApp messages through WhatsApp Web, and brings weather, time and daily tasks to your fingertips with a single command.</p>
   </div></section>
 
   <section><div class="wrap">
@@ -643,7 +660,7 @@ function render(){
     const key = e.dataset.k;
     if(d[key] !== undefined) e.textContent = d[key];
   });
-  document.title = d.title;
+  document.title = d.title + (currentLang === 'tr' ? ' – Kişisel Yapay Zeka Asistanı | İndir' : ' – Personal AI Assistant | Download');
   $("ver").textContent = $("ver2").textContent = "v" + d.version;
   $("verLabel").textContent = currentLang === 'en' ? "Version" : "Sürüm";
   $("verLabel2").textContent = currentLang === 'en' ? "Version" : "Sürüm";
