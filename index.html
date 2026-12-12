@@ -6,7 +6,10 @@
 <meta name="google-site-verification" content="r6FARC9DcI7BziB3JmnM9UIMpxBM6L5gOO7pZAabuqA">
 <meta name="google-site-verification" content="HaFBg40-KNILOgG-EWq3tdAU1bDZpDW4ZuuTDic8flY">
 <meta name="google-site-verification" content="suc3Zxzld-DwdgdBzNmUzBXuWG2fBb1ygWfbtizOGBs"/>
+<link rel="icon" type="image/png" sizes="48x48" href="https://download-jarvis.github.io/logo.png">
 <link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="https://download-jarvis.github.io/logo.png">
 <title>JARVIS AI Assistant: Your Personal Voice AI Assistant For Windows</title>
 <link rel="canonical" href="https://download-jarvis.github.io/">
 <meta name="description" content="Download JARVIS, a voice-controlled personal AI assistant for Windows powered by Gemini. Sends WhatsApp messages, shows live weather and system info, with a cinematic HUD interface.">
@@ -405,7 +408,6 @@ async function waitForLib(ms) {
 
 const $=id=>document.getElementById(id);
 
-// Tüm yönetici işlemleri sunucu tarafındaki "admin" fonksiyonu üzerinden yapılır
 async function api(action, payload = {}) {
   const res = await fetch(SUPABASE_URL + "/functions/v1/admin", {
     method: "POST",
@@ -466,7 +468,6 @@ async function verifyTOTP(secret, inputCode) {
   return false;
 }
 
-// Otomatik ve ekrandan ekrana kusursuz adapte olan Reaktör Motoru
 function startReactor(canvasId, baseSize, speed = 0.012) {
   const cv = $(canvasId); if(!cv) return;
   const x = cv.getContext("2d");
@@ -716,7 +717,6 @@ function applyRows(data){
     } else if(row.key === "saved_exe_url") {
       savedExeUrl = row.value;
     } else if(row.key === "totp_secret") {
-      /* anahtar artık sunucuda tutulur, tarayıcıya hiç gelmez */
     } else if(row.key === "download_count") {
       downloadCount = parseInt(row.value) || 0;
     } else if(row.key !== "cyan" && row.key !== "gold") {
@@ -728,7 +728,6 @@ function applyRows(data){
 async function initSite(){
   if(mobileSessionId) return;
 
-  // Supabase yavaş ya da engelli olsa bile sayfa en geç ~3,5 sn'de açılır
   let fetchP = Promise.resolve(null);
   if (supabaseClient) {
     fetchP = Promise.resolve(supabaseClient.from('jarvis_settings').select('*')).catch(e => { console.log(e); return null; });
@@ -745,7 +744,6 @@ async function initSite(){
   startReactor("rx", 840, 0.012);
   startReactor("rxDownload", 560, 0.015);
 
-  // Veri geç geldiyse sonradan uygula
   if (first === "timeout") {
     fetchP.then(res => {
       if (res && res.data) { applyRows(res.data); render(); updateFileStatusUI(); }
