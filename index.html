@@ -707,20 +707,34 @@ $("proceedDlBtn").onclick = async () => {
 
 function applyRows(data){
   if(!data || !data.length) return;
+
   data.forEach(row => {
-    if(row.key.startsWith("tr_")) {
-      const k = row.key.replace("tr_", "");
-      if(C.tr[k] !== undefined && row.value !== null) C.tr[k] = row.value;
-    } else if(row.key.startsWith("en_")) {
-      const k = row.key.replace("en_", "");
-      if(C.en[k] !== undefined && row.value !== null) C.en[k] = row.value;
-    } else if(row.key === "saved_exe_url") {
-      savedExeUrl = row.value;
-    } else if(row.key === "totp_secret") {
+    if(row.key && row.key.startsWith("tr_")) {
+      const k = row.key.slice(3);
+      if(C.tr[k] !== undefined && row.value !== null) {
+        C.tr[k] = row.value;
+      }
+    }
+  });
+
+  data.forEach(row => {
+    if(row.key && row.key.startsWith("en_")) {
+      const k = row.key.slice(3);
+      if(C.en[k] !== undefined && row.value !== null) {
+        C.en[k] = row.value;
+      }
+    }
+  });
+
+  data.forEach(row => {
+    if(!row.key) return;
+    if(row.key === "saved_exe_url") {
+      savedExeUrl = row.value || "";
     } else if(row.key === "download_count") {
-      downloadCount = parseInt(row.value) || 0;
-    } else if(row.key !== "cyan" && row.key !== "gold") {
-      C.tr[row.key] = row.value; C.en[row.key] = row.value;
+      downloadCount = parseInt(row.value, 10) || 0;
+    } else if(row.key === "footer" && row.value !== null) {
+      C.tr.footer = row.value;
+      C.en.footer = row.value;
     }
   });
 }
