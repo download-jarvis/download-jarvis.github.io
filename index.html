@@ -55,7 +55,7 @@ h1,h2,h3,.btn{font-family:Orbitron,sans-serif}
 .lang-btn img{width:20px;height:14px;object-fit:cover;border-radius:2px}
 
 /* OTOMATİK HİZALANAN VE EKRANA GÖRE ESNEYEN GÖRKEMLİ HERO MİMARİSİ */
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;z-index:1}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 24px;position:relative;z-index:1}
 .hero-inner{width:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .reactor{width:min(440px, 45vw);height:auto;aspect-ratio:1;margin:0 auto 16px;display:block}
 h1{font-size:clamp(42px, 8.5vw, 112px);font-weight:800;letter-spacing:.22em;margin-right:-.22em;color:#e8fbff;text-shadow:0 0 18px var(--cyan),0 0 60px rgba(59,230,255,.45)}
@@ -65,7 +65,7 @@ h1{font-size:clamp(42px, 8.5vw, 112px);font-weight:800;letter-spacing:.22em;marg
 @keyframes blink{50%{opacity:0}}
 .down{display:inline-flex;flex-direction:column;align-items:center;gap:8px;margin-top:36px;color:var(--dim);text-decoration:none;font-size:16px}
 .down:hover,.down:focus-visible{color:var(--cyan);outline:none}
-.down i{width:12px;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+.down i{width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
 
 .btn{display:inline-flex;gap:12px;align-items:center;justify-content:center;padding:16px 34px;font-size:15px;font-weight:800;letter-spacing:.12em;color:#021018;background:var(--cyan);text-decoration:none;border:0;cursor:pointer;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:box-shadow .2s,background .2s}
@@ -227,6 +227,7 @@ footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px;bor
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
 </style>
+<noscript><style>body{visibility:visible}section{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -284,10 +285,10 @@ footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px;bor
  <footer><div class="wrap" data-k="footer">2026 © JARVIS Customized By Toprak YAMAN All Rights Reserved</div></footer>
 
   <div id="modalOverlay">
-    <div id="modalContent">
-      <h3 data-k="modalTitle">SECURITY & API WARNING</h3>
+    <div id="modalContent" role="dialog" aria-modal="true" aria-labelledby="modalTitleEl">
+      <h3 id="modalTitleEl" data-k="modalTitle">SECURITY & API WARNING</h3>
       <p data-k="modalText">JARVIS operates using the Google API. Please visit the link below to acquire your API key.</p>
-      <a href="https://aistudio.google.com/api-keys" target="_blank" class="api-link" id="apiLinkBtn">https://aistudio.google.com/api-keys</a>
+      <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer" class="api-link" id="apiLinkBtn">https://aistudio.google.com/api-keys</a>
       <div class="modal-actions">
         <button class="btn" id="proceedDlBtn" type="button" disabled data-k="modalProceed">PROCEED TO DOWNLOAD</button>
         <button class="btn ghost" id="closeModalBtn" type="button" data-k="modalClose">CLOSE</button>
@@ -387,23 +388,78 @@ footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:14px;bor
   </aside>
 </div>
 
-<script async src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script async src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
+// Sayfa, ne olursa olsun 6 sn sonra görünür olsun (JS hatasında beyaz ekran kalmasın)
+setTimeout(() => document.body.classList.add("loaded"), 6000);
+
 const SUPABASE_URL = "https://qqwchehakxkhagogtlqb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_CK3J1b7oCEd2hr7Me24S6g_Tgs5ieYz";
+// Kütüphaneler yalnızca yönetici işlemleri için, gerektiğinde yüklenir. Sürüm sabit.
+// Yayına almadan önce bu iki dosya için SRI (integrity) hash'i eklemeni öneririm.
+const SUPABASE_LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+const QR_LIB = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+
 let supabaseClient = null;
-function ensureClient() {
-  if (!supabaseClient) {
-    try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.log(e); }
+let settingsLoaded = false;
+let switching = false;
+let dlReactor = null;
+
+const TITLES = {
+  en: "JARVIS AI Assistant: Your Personal Voice AI Assistant For Windows",
+  tr: "JARVIS Yapay Zeka Asistanı: Windows İçin Sesli Kişisel Asistan"
+};
+const DESCS = {
+  en: "Download JARVIS, a voice-controlled personal AI assistant for Windows powered by Gemini. Sends WhatsApp messages, shows live weather and system info, with a cinematic HUD interface.",
+  tr: "Gemini destekli, sesle yönetilen Windows kişisel yapay zeka asistanı JARVIS'i indirin. WhatsApp mesajı gönderir, canlı hava durumu ve sistem bilgisini gösterir."
+};
+const MSG = {
+  en: { noFile: "No setup file has been uploaded yet. Please try again later." },
+  tr: { noFile: "Henüz bir setup dosyası yüklenmemiş. Lütfen daha sonra tekrar deneyin." }
+};
+
+const _scripts = {};
+function loadScript(src) {
+  if (!_scripts[src]) {
+    _scripts[src] = new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = src; s.onload = res;
+      s.onerror = () => { delete _scripts[src]; rej(new Error("load failed: " + src)); };
+      document.head.appendChild(s);
+    });
   }
+  return _scripts[src];
+}
+
+async function getSupabase() {
+  if (supabaseClient) return supabaseClient;
+  await loadScript(SUPABASE_LIB);
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   return supabaseClient;
 }
-async function waitForLib(ms) {
-  const t0 = Date.now();
-  while (!window.supabase && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 50));
-  ensureClient();
+
+async function makeQR(container, text) {
+  await loadScript(QR_LIB);
+  container.innerHTML = "";
+  new QRCode(container, {
+    text,
+    width: 210,
+    height: 210,
+    colorDark: "#020609",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+// Yalnızca kendi Supabase storage'ındaki setup dosyasına izin ver
+function isTrustedExeUrl(u) {
+  if (typeof u !== "string" || !u) return false;
+  try {
+    const x = new URL(u);
+    return x.protocol === "https:" &&
+           x.origin === new URL(SUPABASE_URL).origin &&
+           x.pathname.startsWith("/storage/v1/object/public/jarvis-files/");
+  } catch (e) { return false; }
 }
 
 const $=id=>document.getElementById(id);
@@ -420,70 +476,23 @@ async function api(action, payload = {}) {
   return data;
 }
 
-function generateBase32Secret(len = 20) {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  const arr = new Uint8Array(len);
-  crypto.getRandomValues(arr);
-  return Array.from(arr, b => chars[b % 32]).join("");
-}
-
-function base32ToBytes(base32) {
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  let bits = "";
-  const clean = base32.replace(/=+$/, "").toUpperCase();
-  for (let i = 0; i < clean.length; i++) {
-    const val = alphabet.indexOf(clean[i]);
-    if (val >= 0) bits += val.toString(2).padStart(5, "0");
-  }
-  const bytes = new Uint8Array(Math.floor(bits.length / 8));
-  for (let i = 0; i < bytes.length; i++) {
-    bytes[i] = parseInt(bits.substr(i * 8, 8), 2);
-  }
-  return bytes;
-}
-
-async function generateTOTP(secret, windowOffset = 0) {
-  const keyBytes = base32ToBytes(secret);
-  const epoch = Math.floor(Date.now() / 1000);
-  const counter = Math.floor(epoch / 30) + windowOffset;
-  const counterBytes = new Uint8Array(8);
-  let temp = counter;
-  for (let i = 7; i >= 0; i--) {
-    counterBytes[i] = temp & 0xff;
-    temp = Math.floor(temp / 256);
-  }
-  const cryptoKey = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
-  const hmac = new Uint8Array(await crypto.subtle.sign("HMAC", cryptoKey, counterBytes));
-  const offset = hmac[hmac.length - 1] & 0x0f;
-  const code = (((hmac[offset] & 0x7f) << 24) | ((hmac[offset + 1] & 0xff) << 16) | ((hmac[offset + 2] & 0xff) << 8) | (hmac[offset + 3] & 0xff)) % 1000000;
-  return String(code).padStart(6, "0");
-}
-
-async function verifyTOTP(secret, inputCode) {
-  if (!secret || !inputCode || inputCode.length !== 6) return false;
-  for (let offset of [-1, 0, 1]) {
-    const valid = await generateTOTP(secret, offset);
-    if (valid === inputCode) return true;
-  }
-  return false;
-}
-
-function startReactor(canvasId, baseSize, speed = 0.012) {
-  const cv = $(canvasId); if(!cv) return;
+function startReactor(canvasId, baseSize, speed = 0.012, manual = false) {
+  const cv = $(canvasId);
+  if (!cv) return { start() {}, stop() {} };
   const x = cv.getContext("2d");
-  
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let a = 0, raf = 0, running = false;
+
   function resizeCanvas() {
     const displaySize = cv.offsetWidth > 0 ? cv.offsetWidth : baseSize;
     const dpr = window.devicePixelRatio || 1;
     cv.width = displaySize * dpr;
     cv.height = displaySize * dpr;
-    x.scale(dpr, dpr);
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!running) draw();
   }
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
 
-  let a = 0;
-  function frame() {
+  function draw() {
     const displaySize = cv.offsetWidth || baseSize;
     if(displaySize <= 0) return;
     const c = displaySize / 2;
@@ -526,10 +535,31 @@ function startReactor(canvasId, baseSize, speed = 0.012) {
     const k = x.createRadialGradient(c, c, 0, c, c, 90 * scale);
     k.addColorStop(0, "#fff"); k.addColorStop(.55, "#dffcff"); k.addColorStop(1, "#3be6ff33");
     x.globalAlpha = .75 + .25 * Math.sin(a * 3); x.fillStyle = k; x.beginPath(); x.arc(c, c, 88 * scale, 0, 7); x.fill();
-    a += speed;
-    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) requestAnimationFrame(frame);
   }
-  frame();
+
+  function loop() {
+    if (!running) return;
+    draw();
+    a += speed;
+    raf = requestAnimationFrame(loop);
+  }
+  function start() {
+    if (running) return;
+    if (reduce) { draw(); return; }
+    running = true; loop();
+  }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  // Ekran dışındayken animasyon döngüsünü durdur (pil / CPU)
+  if (!manual) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop())).observe(cv);
+    } else start();
+  }
+  return { start, stop };
 }
 
 const urlParams = new URLSearchParams(window.location.search);
@@ -585,7 +615,7 @@ const LANGS = {
     modalTitle: "GÜVENLİK VE API UYARISI",
     modalText: "JARVIS Google API ile çalışmaktadır. Lütfen aşağıdaki bağlantıya giderek API anahtarınızı alın.",
     thankYouText: "JARVIS'i indirdiğiniz için teşekkür ederiz!",
-    modalProceed: "İNDİRMEYE DEVAM ET", modalClose: "KAPAT", footer: "JARVIS", totp_secret: ""
+    modalProceed: "İNDİRMEYE DEVAM ET", modalClose: "KAPAT", footer: "2026 © JARVIS Customized By Toprak YAMAN All Rights Reserved"
   },
   en: {
     title: "JARVIS", tagline: "Your voice-controlled, English-speaking personal AI assistant.", term: "> Good morning Mr. Toprak. All systems online.", scroll: "Scroll down for details",
@@ -596,7 +626,7 @@ const LANGS = {
     modalTitle: "SECURITY & API WARNING",
     modalText: "JARVIS operates using the Google API. Please visit the link below to acquire your API key.",
     thankYouText: "Thank you for downloading JARVIS!",
-    modalProceed: "PROCEED TO DOWNLOAD", modalClose: "CLOSE", footer: "JARVIS", totp_secret: ""
+    modalProceed: "PROCEED TO DOWNLOAD", modalClose: "CLOSE", footer: "2026 © JARVIS Customized By Toprak YAMAN All Rights Reserved"
   }
 };
 
@@ -616,7 +646,8 @@ const FIELDS=[["ANA SAYFA"],["title","Ana başlık"],["tagline","Slogan"],["term
 ["GÖRÜNÜM"],["footer","Alt yazı"]];
 
 function switchLang(lang) {
-  if(currentLang === lang) return;
+  if(currentLang === lang || switching) return;
+  switching = true;
   document.body.classList.add("fade");
   setTimeout(() => {
     currentLang = lang;
@@ -625,6 +656,7 @@ function switchLang(lang) {
     $("btnEn").classList.toggle("active", lang === 'en');
     render();
     document.body.classList.remove("fade");
+    switching = false;
   }, 300);
 }
 
@@ -661,14 +693,19 @@ function render(){
     const key = e.dataset.k;
     if(d[key] !== undefined) e.textContent = d[key];
   });
-  document.title = "JARVIS AI Assistant: Your Personal Voice AI Assistant For Windows";
+  document.title = TITLES[currentLang];
+  document.documentElement.lang = currentLang;
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute("content", DESCS[currentLang]);
+  $("btnTr").setAttribute("aria-pressed", String(currentLang === 'tr'));
+  $("btnEn").setAttribute("aria-pressed", String(currentLang === 'en'));
   $("ver").textContent = $("ver2").textContent = "v" + d.version;
   $("verLabel").textContent = currentLang === 'en' ? "Version" : "Sürüm";
   $("verLabel2").textContent = currentLang === 'en' ? "Version" : "Sürüm";
   
   const f = $("feat"); f.innerHTML = "";
   if(d.features) {
-    d.features.split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    String(d.features).split("\n").map(l=>l.trim()).filter(Boolean).forEach(l=>{
       const [t,...txt] = l.split("|"), x = document.createElement("div"), h = document.createElement("h3"), p = document.createElement("p");
       h.textContent = t.trim(); p.textContent = txt.join("|").trim(); x.append(h,p); f.append(x);
     });
@@ -679,6 +716,7 @@ function render(){
 let tt; function typeLine(){clearInterval(tt); const s = C[currentLang].term || "", el = $("term"); let i = 0; el.textContent = ""; tt = setInterval(()=>{el.textContent = s.slice(0,++i); if(i>=s.length) clearInterval(tt)}, 45)}
 
 function initScrollObserver() {
+  if (!("IntersectionObserver" in window)) { document.querySelectorAll("section").forEach(s => s.classList.add("reveal")); return; }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("reveal"); });
   }, { threshold: 0.15 });
@@ -688,21 +726,30 @@ function initScrollObserver() {
 let apiLinkClicked = false;
 $("triggerDlBtn").onclick = () => { apiLinkClicked = false; $("proceedDlBtn").disabled = true; $("modalOverlay").style.display = "grid"; };
 $("closeModalBtn").onclick = () => { $("modalOverlay").style.display = "none"; };
-$("apiLinkBtn").onclick = () => { apiLinkClicked = true; };
-window.addEventListener("focus", () => { if (apiLinkClicked) $("proceedDlBtn").disabled = false; });
+const markApiOpened = () => { apiLinkClicked = true; };
+$("apiLinkBtn").addEventListener("click", markApiOpened);
+$("apiLinkBtn").addEventListener("auxclick", markApiOpened);
+const unlockProceed = () => { if (apiLinkClicked) $("proceedDlBtn").disabled = false; };
+window.addEventListener("focus", unlockProceed);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) unlockProceed(); });
+window.addEventListener("keydown", e => { if (e.key === "Escape") $("modalOverlay").style.display = "none"; });
 
-$("proceedDlBtn").onclick = async () => {
+$("proceedDlBtn").onclick = () => {
   if($("proceedDlBtn").disabled) return;
-  if (!savedExeUrl) { alert("Hata: Henüz buluta bir setup dosyası yüklenmemiş!"); $("modalOverlay").style.display = "none"; return; }
-  
+  if (!isTrustedExeUrl(savedExeUrl)) { alert(MSG[currentLang].noFile); $("modalOverlay").style.display = "none"; return; }
+
   downloadCount++;
-  try { await api('track_download'); } catch(e) { console.log(e); }
+  api('track_download').catch(e => console.log(e));
 
   $("modalOverlay").style.display = "none";
   $("downloadOverlay").classList.add("show");
-  const a = document.createElement('a'); a.href = savedExeUrl; a.download = "JARVIS SETUP.EXE";
+  if (dlReactor) dlReactor.start();
+  const a = document.createElement('a'); a.href = savedExeUrl; a.download = "JARVIS SETUP.EXE"; a.rel = "noopener";
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(() => { $("downloadOverlay").classList.remove("show"); }, 4000);
+  setTimeout(() => {
+    $("downloadOverlay").classList.remove("show");
+    setTimeout(() => { if (dlReactor) dlReactor.stop(); }, 700);
+  }, 4000);
 };
 
 function applyRows(data){
@@ -729,7 +776,7 @@ function applyRows(data){
   data.forEach(row => {
     if(!row.key) return;
     if(row.key === "saved_exe_url") {
-      savedExeUrl = row.value || "";
+      savedExeUrl = isTrustedExeUrl(row.value) ? row.value : "";
     } else if(row.key === "download_count") {
       downloadCount = parseInt(row.value, 10) || 0;
     } else if(row.key === "footer" && row.value !== null) {
@@ -739,33 +786,51 @@ function applyRows(data){
   });
 }
 
+async function loadSettings(timeoutMs = 8000){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const res = await fetch(SUPABASE_URL + "/rest/v1/jarvis_settings?select=*", {
+      headers: { "apikey": SUPABASE_KEY },
+      signal: ctl.signal
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error("Beklenmeyen yanıt");
+    applyRows(data);
+    settingsLoaded = true;
+    return true;
+  } finally { clearTimeout(timer); }
+}
+
 async function initSite(){
   if(mobileSessionId) return;
 
-  let fetchP = Promise.resolve(null);
-  if (supabaseClient) {
-    fetchP = Promise.resolve(supabaseClient.from('jarvis_settings').select('*')).catch(e => { console.log(e); return null; });
-  }
-  const first = await Promise.race([fetchP, new Promise(r => setTimeout(() => r("timeout"), 3500))]);
-  if (first && first !== "timeout" && first.data) applyRows(first.data);
+  const p = loadSettings();
+  p.catch(e => console.log(e));
+  const first = await Promise.race([
+    p.then(() => "ok", () => "fail"),
+    new Promise(r => setTimeout(() => r("timeout"), 3000))
+  ]);
 
-  $("btnTr").classList.toggle("active", currentLang === 'tr');
-  $("btnEn").classList.toggle("active", currentLang === 'en');
-  render();
-  updateFileStatusUI();
+  try {
+    $("btnTr").classList.toggle("active", currentLang === 'tr');
+    $("btnEn").classList.toggle("active", currentLang === 'en');
+    render();
+    updateFileStatusUI();
+  } catch(e) { console.log(e); }
+
   document.body.classList.add("loaded");
-  initScrollObserver();
+  try { initScrollObserver(); } catch(e) { document.querySelectorAll("section").forEach(s => s.classList.add("reveal")); }
   startReactor("rx", 840, 0.012);
-  startReactor("rxDownload", 560, 0.015);
+  dlReactor = startReactor("rxDownload", 560, 0.015, true);
 
   if (first === "timeout") {
-    fetchP.then(res => {
-      if (res && res.data) { applyRows(res.data); render(); updateFileStatusUI(); }
-    });
+    p.then(() => { render(); updateFileStatusUI(); }, () => {});
   }
 }
 
-waitForLib(2500).then(initSite);
+initSite();
 
 function updateFileStatusUI() {
   if(savedExeUrl) {
@@ -835,16 +900,8 @@ async function startAuthenticatorSetup() {
   const account = encodeURIComponent("Toprak Yaman");
   const otpauthUrl = `otpauth://totp/${issuer}:${account}?secret=${tempNewSecret}&issuer=${issuer}&digits=6&period=30`;
 
-  const container = $("setupQrContainer");
-  container.innerHTML = "";
-  new QRCode(container, {
-    text: otpauthUrl,
-    width: 210,
-    height: 210,
-    colorDark: "#020609",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.M
-  });
+  try { await makeQR($("setupQrContainer"), otpauthUrl); }
+  catch (e) { $("setupErr").textContent = "QR kütüphanesi yüklenemedi! İnternet bağlantını kontrol et."; }
 }
 
 $("confirmSetupBtn").onclick = async () => {
@@ -891,16 +948,8 @@ async function generateLoginSessionQR() {
     } catch (e) {}
   }, 2000);
 
-  const container = $("loginQrContainer");
-  container.innerHTML = "";
-  new QRCode(container, {
-    text: mobileAuthUrl,
-    width: 210,
-    height: 210,
-    colorDark: "#020609",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.M
-  });
+  try { await makeQR($("loginQrContainer"), mobileAuthUrl); }
+  catch (e) { stopQrTimers(); $("qrTimerText").textContent = "QR YÜKLENEMEDİ"; return; }
 
   let timeLeft = 45;
   $("qrTimerText").textContent = `YENİLENME: ${timeLeft}s`;
@@ -1003,20 +1052,19 @@ $("setupFile").onchange = async (e) => {
     e.target.value = ""; return;
   }
   $("fileStatus").textContent = "Buluta yükleniyor...";
-  ensureClient();
-  if (supabaseClient) {
-    try {
-      const up = await api('upload_url', { token: adminToken });
-      const { error } = await supabaseClient.storage.from('jarvis-files').uploadToSignedUrl(up.path, up.token, file);
-      if (error) throw error;
-      const { data: publicURLData } = supabaseClient.storage.from('jarvis-files').getPublicUrl(up.path);
-      savedExeUrl = publicURLData.publicUrl; updateFileStatusUI();
-      const saved = await saveToCloud();
-      $("fileStatus").textContent = saved ? "Başarıyla Buluta Yüklendi: " + file.name : "Yüklendi ama kaydedilemedi!";
-    } catch (err) {
-      $("fileStatus").textContent = "Yükleme hatası!";
-      console.log(err);
-    }
+  try {
+    const sb = await getSupabase();
+    const up = await api('upload_url', { token: adminToken });
+    const { error } = await sb.storage.from('jarvis-files').uploadToSignedUrl(up.path, up.token, file);
+    if (error) throw error;
+    const url = sb.storage.from('jarvis-files').getPublicUrl(up.path).data.publicUrl;
+    if (!isTrustedExeUrl(url)) throw new Error("Beklenmeyen dosya adresi");
+    savedExeUrl = url; updateFileStatusUI();
+    const saved = await saveToCloud();
+    $("fileStatus").textContent = saved ? "Başarıyla Buluta Yüklendi: " + file.name : "Yüklendi ama kaydedilemedi!";
+  } catch (err) {
+    $("fileStatus").textContent = (err && err.status === 401) ? "Oturum süresi doldu. Paneli kapatıp QR ile yeniden giriş yapın." : "Yükleme hatası!";
+    console.log(err);
   }
 };
 
@@ -1034,10 +1082,20 @@ $("resetDownloadCountBtn").onclick = async () => {
 };
 
 async function saveToCloud(){
+  // Sunucudaki mevcut ayarlar okunmadan kaydedersek varsayılan metinler canlı içeriğin üstüne yazılır.
+  if (!settingsLoaded) {
+    const keepUrl = savedExeUrl;
+    try { await loadSettings(6000); savedExeUrl = keepUrl; render(); updateFileStatusUI(); }
+    catch (e) {
+      savedExeUrl = keepUrl;
+      $("log").textContent = "Sunucudaki mevcut ayarlar okunamadı; üzerine yazmamak için kayıt iptal edildi. Bağlantıyı kontrol edip tekrar deneyin.";
+      return false;
+    }
+  }
   saveFormToMemory();
   const settings = {};
-  Object.keys(C.tr).forEach(k => { if(k !== "totp_secret") settings["tr_" + k] = String(C.tr[k]); });
-  Object.keys(C.en).forEach(k => { if(k !== "totp_secret") settings["en_" + k] = String(C.en[k]); });
+  Object.keys(C.tr).forEach(k => { settings["tr_" + k] = String(C.tr[k]); });
+  Object.keys(C.en).forEach(k => { settings["en_" + k] = String(C.en[k]); });
   settings.footer = String(C.tr.footer);
   settings.saved_exe_url = String(savedExeUrl);
   try {
